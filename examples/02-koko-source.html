@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KOKO: the perfect coconut water</title>
+<meta name="description" content="KOKO coconut water. One coconut, cracked fresh, in every bottle. Scroll to watch it open.">
+<meta name="theme-color" content="#0b8f8a">
+<!-- Reference edition loads Google Fonts for readability; run scripts/prep_assets.py inline-font to embed WOFF2 base64 for offline single-file builds. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b8f8a;--ink:#fff;--soft:rgba(255,255,255,.82);--line:rgba(255,255,255,.35);--pad:clamp(18px,3.4vw,56px);--head:'Bebas Neue','Arial Narrow',Impact,sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{color:var(--ink);font:500 15px/1.45 var(--cond);letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+::selection{background:#fff;color:var(--bg)}
+h1,h2{font-weight:400}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 26px;border:2px solid #fff;font:600 15px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;transition:background .25s,color .25s,transform .35s var(--ease)}
+.btn:hover{background:#fff;color:var(--bg);transform:translateY(-2px)}
+.btn.fill{background:#fff;color:var(--bg)}.btn.fill:hover{background:transparent;color:#fff}
+
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;padding:18px var(--pad);font:600 15px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:9px;font:400 26px/1 var(--head);letter-spacing:.06em}
+.logo svg{width:26px;height:26px}
+.nav nav{display:flex;gap:clamp(18px,3.4vw,52px);margin-left:auto;margin-right:clamp(18px,3vw,44px)}
+.nav nav a{padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.nav nav a:hover,.nav nav a[aria-current]{border-color:#fff}
+.nav .btn{min-height:36px;padding:0 16px;font-size:14px}
+
+#top{height:440vh;height:440svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+#film,.scene{position:absolute;inset:0;width:100%;height:100%}
+.scene{pointer-events:none;visibility:hidden}
+.scene a{pointer-events:auto}
+.copy{position:absolute;left:0;right:0;top:clamp(84px,12.5vh,130px);padding:0 var(--pad);text-align:center}
+.copy h1,.copy h2{font:400 clamp(44px,6.6vw,112px)/.95 var(--head);letter-spacing:.035em;text-transform:uppercase;text-wrap:balance}
+.copy p{margin:12px auto 0;max-width:34em;font-size:clamp(15px,1.25vw,19px);color:var(--soft)}
+.ln{display:block;will-change:transform,opacity,filter}
+.btn.ln{display:inline-flex}
+.low{position:absolute;left:0;right:0;bottom:clamp(54px,9vh,96px);padding:0 var(--pad);display:flex;justify-content:center;gap:clamp(24px,7vw,120px);text-align:center}
+.stat b{display:block;font:400 clamp(40px,4.6vw,76px)/.9 var(--head);letter-spacing:.03em}
+.stat span{display:block;margin-top:6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.low.cta{align-items:center;gap:22px}
+#s2 .copy{left:max(var(--pad),7vw);right:auto;top:50%;transform:translateY(-62%);width:min(36vw,560px);padding:0;text-align:left}
+#s2 .copy p{margin-left:0;max-width:21em}
+#s2 .low{position:static;justify-content:flex-start;padding:0;margin-top:26px}
+.price{font:400 clamp(30px,3vw,46px)/1 var(--head);letter-spacing:.04em}
+.base{position:absolute;left:var(--pad);right:var(--pad);bottom:20px;display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.base b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.base .bar{margin-left:auto;width:min(26vw,220px);height:2px;background:var(--line);position:relative}
+.base .bar i{position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  .nav{padding:14px 18px}.nav nav{display:none}.nav .btn{margin-left:auto}
+  .copy{top:88px;padding:0 18px}.copy h1,.copy h2{font-size:clamp(46px,14.5vw,76px)}
+  .low{bottom:64px;padding:0 18px;gap:18px;justify-content:space-between}
+  #s2 .copy{left:0;right:0;top:88px;transform:none;width:auto;padding:0 18px;text-align:center}#s2 .copy p{margin-left:auto}
+  #s2 .low{position:static;justify-content:center;margin:16px 0 0}
+  .stat b{font-size:clamp(34px,10vw,48px)}.stat span{font-size:11px;letter-spacing:.1em}
+  .base{left:18px;right:18px;bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#s0" aria-label="KOKO, home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="13" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10.5" cy="11.5" r="1" fill="currentColor"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="13" cy="15.5" r="1" fill="currentColor"/></svg>KOKO</a>
+  <nav aria-label="Main"><a href="#s0">Home</a><a href="#s1">Fresh</a><a href="#s2">Drinks</a></nav>
+  <a class="btn" href="#s2">Order now</a>
+</header>
+<main>
+<div id="top">
+  <div class="stage" id="stage">
+    <canvas id="film" role="img" aria-label="A coconut floating on a turquoise background cracks in two with a splash of coconut water, and the water gathers into a glass bottle"></canvas>
+    <div class="scene" id="s0">
+      <div class="copy"><h1><span class="ln">The perfect coconut water</span></h1><p class="ln">One coconut. One bottle. Scroll to crack it open.</p></div>
+    </div>
+    <div class="scene" id="s1">
+      <div class="copy"><h2><span class="ln">Cracked fresh. Nothing added.</span></h2><p class="ln">We open young coconuts by hand and bottle the water the same day, cold and unfiltered.</p></div>
+      <div class="low"><div class="stat ln"><b>1</b><span>Coconut per bottle</span></div><div class="stat ln"><b>0 g</b><span>Added sugar</span></div><div class="stat ln"><b>24 h</b><span>Tree to bottle</span></div></div>
+    </div>
+    <div class="scene" id="s2">
+      <div class="copy"><h2><span class="ln">Straight from the shell</span></h2><p class="ln">330 ml of pure coconut water, in glass you can send back to us.</p>
+      <div class="low cta"><span class="price ln">€3.50</span><a class="btn fill ln" href="mailto:hello@example.com?subject=KOKO%20order">Order now</a></div></div>
+    </div>
+    <div class="base" aria-hidden="true"><span><b id="num">01</b> / 03</span><span id="hint">Scroll</span><div class="bar"><i id="bar"></i></div></div>
+  </div>
+</div>
+</main>
+<script>
+const C={"desk": {"stills": ["https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_092541_92acf7d0-6cb6-4550-b7e2-eaef3ea9b018.png", "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_093935_977f45d8-b5b5-41b9-aecb-837ce518adb8.png", "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_093934_7088d7a6-a271-4b3e-86cf-113c05103dee.png"], "crop": [[0, 0, 1, 1], [0.11538461538461542, 0.17538461538461547, 0.7692307692307692, 0.7692307692307692], [0, 0, 1, 1]], "clips": ["https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_094040_0fcb2250-0091-4fad-b466-81966414b098.mp4", "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_094040_ce169eb1-828a-4769-b278-f648a5f77650.mp4"], "skip": [[0, 19, 73, 98, 129], [0, 24, 48, 49, 74, 99, 129]]}, "phone": {"stills": ["https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_093932_12cc46f7-7492-444a-9668-2bd8e96a35f4.png", "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_093933_df9a6263-a598-49f2-8d0b-075065caef07.png", "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_093934_6fff8751-ec3a-4f9a-be72-728d874e859d.png"], "crop": [[0, 0, 1, 1], [0, 0, 1, 1], [0, 0, 1, 1]], "clips": ["https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_094323_5d807679-5ece-455e-8ff5-eadb4064d9cb.mp4", "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_094324_a05a81dd-7e1f-493d-9239-4b6790e51d8a.mp4"], "skip": [[0, 24, 64, 102, 129], [0, 24, 73, 99, 129]]}};
+const $=q=>document.querySelector(q),root=document.documentElement;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(s,a,b)=>clamp((s-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k,smooth=k=>k*k*(3-2*k),out=k=>1-Math.pow(1-k,3);
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),tall=matchMedia('(max-width:820px),(max-aspect-ratio:1/1)');
+const pic=(u,w)=>'https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent(u)+'&w='+w+'&q=88';
+
+/* ---------- film: 3 stills joined by 2 clips. Position p runs 0..2; whole numbers are the stills ---------- */
+const cv=$('#film'),cx=cv.getContext('2d',{alpha:false}),stage=$('#stage');
+const SET=tall.matches?C.phone:C.desk,AW=tall.matches?9:16,AH=tall.matches?16:9;
+const stills=[],segs=SET.clips.map((u,i)=>({u,n:0,ix:[],fr:[],got:0,st:0}));
+SET.stills.forEach((u,i)=>{const m=new Image();m.crossOrigin='anonymous';m.onload=()=>{stills[i]=m;dirty=true};m.src=pic(u,tall.matches?1280:1920)});
+const FW=tall.matches?720:1600,FH=FW*AH/AW;
+/* each clip is decoded once in a worker and kept as JPEG frames: seeking a video is far too slow to scrub */
+const WORK=`onmessage=async e=>{const{url,W,H}=e.data;try{importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
+const buf=await(await fetch(url)).arrayBuffer();buf.fileStart=0;const f=MP4Box.createFile();let tr,desc;const sm=[];
+f.onReady=i=>{tr=i.videoTracks[0];const en=f.getTrackById(tr.id).mdia.minf.stbl.stsd.entries[0],bx=en.avcC||en.hvcC||en.av1C||en.vpcC;const s=new DataStream(undefined,0,DataStream.BIG_ENDIAN);bx.write(s);desc=new Uint8Array(s.buffer,8);f.setExtractionOptions(tr.id,null,{nbSamples:1e5});f.start()};
+f.onSamples=(a,b,s)=>sm.push(...s);f.appendBuffer(buf);f.flush();
+const cts=sm.map(s=>s.cts).sort((a,b)=>a-b),ix=new Map(cts.map((c,i)=>[Math.round(c*1e6/sm[0].timescale),i]));postMessage({n:sm.length});
+const cv=new OffscreenCanvas(W,H),x=cv.getContext('2d',{alpha:false});x.imageSmoothingQuality='high';let chain=Promise.resolve(),pend=0;
+const d=new VideoDecoder({output:fr=>{pend++;const i=ix.get(fr.timestamp);chain=chain.then(async()=>{x.drawImage(fr,0,0,W,H);fr.close();const blob=await cv.convertToBlob({type:'image/jpeg',quality:.88});postMessage({i,blob});pend--})},error:er=>postMessage({err:''+er})});
+d.configure({codec:tr.codec,codedWidth:tr.video.width,codedHeight:tr.video.height,description:desc});
+for(const s of sm){while(pend>6||d.decodeQueueSize>8)await new Promise(r=>setTimeout(r,4));d.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:Math.round(s.cts*1e6/s.timescale),duration:Math.round(s.duration*1e6/s.timescale),data:s.data}))}
+await d.flush();await chain;postMessage({done:1})}catch(er){postMessage({err:''+er})}}`;
+const canFilm=!calm.matches&&'VideoDecoder'in window&&'OffscreenCanvas'in window;
+const wurl=canFilm&&URL.createObjectURL(new Blob([WORK],{type:'text/javascript'}));
+let running=0;
+function next(){if(!canFilm||running>=2)return;const i=segs.findIndex(s=>s.st===0);if(i<0)return;const s=segs[i];s.st=1;running++;
+  const w=new Worker(wurl);w.onmessage=e=>{const m=e.data;
+    if(m.n){s.n=m.n;s.ix=[...Array(m.n).keys()].filter(k=>!SET.skip[i].includes(k))}      // the clips repeat one frame a second: leave those out
+    if(m.blob){s.fr[m.i]=m.blob;s.got++;dirty=true}
+    if(m.done||m.err){s.st=m.done?2:3;w.terminate();running--;next()}};
+  w.postMessage({url:s.u,W:FW,H:FH});next()}
+const bmp=new Map();
+function want(s,i){const S=segs[s];if(!S||i==null||!S.fr[i])return;const k=s+':'+i;if(bmp.has(k)){const b=bmp.get(k);bmp.delete(k);bmp.set(k,b);return b.b}
+  const o={b:null};bmp.set(k,o);createImageBitmap(S.fr[i]).then(b=>{if(bmp.get(k)===o){o.b=b;dirty=true}else b.close()}).catch(()=>bmp.delete(k));
+  while(bmp.size>44){const[f,v]=bmp.entries().next().value;bmp.delete(f);v.b&&v.b.close()}}
+
+/* scroll (in screens) -> film position. Flat parts are where the text is read */
+const STOPS=[[0,0],[.22,0],[1.25,1],[1.75,1],[2.8,2],[3.4,2]],LAST=SET.stills.length-1,END=3.4;
+function where(s){let i=0;while(i<STOPS.length-2&&s>STOPS[i+1][0])i++;const a=STOPS[i],b=STOPS[i+1],k=seg(s,a[0],b[0]);return mix(a[1],b[1],.45*k+.55*smooth(k))}
+
+let W,H,D,cur=-1,last=0,dirty=true,dir=1,lastP=0,view={x:0,y:0,w:1,h:1};
+function layout(){
+  W=root.clientWidth;H=stage.clientHeight;D=Math.min(devicePixelRatio||1,tall.matches?2:1.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);
+  dirty=true}
+/* where the 16:9 frame sits. Desktop: cover. Phones: a band in the lower part, panned to keep each subject in view */
+function place(p){
+  const k=Math.max(W/AW,H/AH),w=AW*k,h=AH*k;return view={x:(W-w)/2,y:(H-h)/2,w,h}}
+const TOPC='1,131,135',BOTC='1,151,154',SIDE='1,134,139';
+
+function frameAt(p){const i=Math.min(Math.floor(p),LAST-1),f=p-i,S=segs[i];if(!S)return;
+  if(!S.ix.length||S.st<2&&!S.got)return;const q=S.ix.length-1,x=clamp(f*q,0,q),a=Math.floor(x),b=Math.min(a+1,q);
+  for(let k=1;k<7;k++)want(i,S.ix[clamp((dir>0?b:a)+k*dir,0,q)]);
+  let A=want(i,S.ix[a]),B=want(i,S.ix[b]);if(!A||!B){A=A||B;for(let k=1;k<12&&!A;k++)A=want(i,S.ix[clamp(a-k*dir,0,q)])||want(i,S.ix[clamp(a+k*dir,0,q)]);B=A}
+  return A&&[A,B,x-a,i,x]}
+const JOIN=12;
+function draw(p){
+  const v=place(p);cx.setTransform(D,0,0,D,0,0);const bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,`rgb(${TOPC})`);bg.addColorStop(.5,`rgb(${SIDE})`);bg.addColorStop(1,`rgb(${BOTC})`);cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+  for(let j=1;j<LAST;j++)if(Math.abs(p-j)<.3){const P=segs[j-1];want(j-1,P.ix[P.ix.length-1]);for(let k=0;k<4;k++)want(j,segs[j].ix[k])}   // keep both sides of a join ready
+  const f=frameAt(p);
+  if(f){cx.globalAlpha=1;cx.drawImage(f[0],v.x,v.y,v.w,v.h);if(f[2]>.02&&f[1]!==f[0]){cx.globalAlpha=f[2];cx.drawImage(f[1],v.x,v.y,v.w,v.h);cx.globalAlpha=1}
+    /* where one clip hands over to the next, the last frame of the earlier clip dissolves into the first frames of the later one, so there is no jump */
+    if(f[3]>0&&f[4]<JOIN){const P=segs[f[3]-1],e=want(f[3]-1,P.ix[P.ix.length-1]);if(e){cx.globalAlpha=1-smooth(f[4]/JOIN);cx.drawImage(e,v.x,v.y,v.w,v.h);cx.globalAlpha=1}}}
+  else{const n=Math.round(p),m=stills[n]||stills[0],c=SET.crop[stills[n]?n:0];if(m){const iw=m.naturalWidth,ih=m.naturalHeight;cx.drawImage(m,c[0]*iw,c[1]*ih,c[2]*iw,c[3]*ih,v.x,v.y,v.w,v.h)}}
+
+}
+
+/* ---------- words, callouts ---------- */
+const scenes=SET.stills.map((_,n)=>n).map(n=>({el:$('#s'+n),lines:[...$('#s'+n).querySelectorAll('.ln')]}));
+const num=$('#num'),bar=$('#bar'),hint=$('#hint');let shownN=-1;
+function words(p,s){
+  scenes.forEach(({el,lines},n)=>{
+    const d=p-n,on=Math.abs(d)<.46;el.style.visibility=on?'visible':'hidden';if(!on)return;
+    lines.forEach((e,k)=>{const b=calm.matches?0:seg(d,.03+k*.02,.26+k*.02),inn=calm.matches||(n===0&&s<.05)?1:d<0?out(1-seg(-d,.04,.34-k*.04)):1;
+      e.style.opacity=inn*(1-b);e.style.transform=`translateY(${(1-inn)*26-b*30}px)`;e.style.filter=inn<1||b>0?`blur(${((1-inn)*10+b*8).toFixed(1)}px)`:'none'})});
+  const n=clamp(Math.round(p),0,LAST);if(n!==shownN){shownN=n;num.textContent='0'+(n+1);mark(n)}
+  bar.style.transform=`scaleX(${clamp(s/END)})`;hint.textContent=s>END-.3?'':'Scroll';
+}
+function tick(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;const goal=clamp(scrollY/H,0,END+.4);
+  let s=cur<0||calm.matches?goal:cur+(goal-cur)*(1-Math.exp(-dt/.1));if(Math.abs(goal-s)<.0004)s=goal;
+  if(s!==cur||dirty){cur=s;dirty=false;const p=calm.matches?clamp(Math.round(where(s)),0,LAST):where(s);if(p!==lastP)dir=Math.sign(p-lastP)||dir;lastP=p;
+    draw(p);words(p,s)}
+  requestAnimationFrame(tick);
+}
+addEventListener('resize',layout);layout();document.fonts.ready.then(layout);requestAnimationFrame(tick);
+(stills[0]?Promise.resolve():new Promise(r=>setTimeout(r,600))).then(next);
+
+/* ---------- nav: every link goes to a scene of the film ---------- */
+const REST=[0,1.5,END],links=[...document.querySelectorAll('.nav nav a')];
+document.querySelectorAll('a[href^="#s"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const n=+a.hash.slice(2),y=REST[n]*H;
+  scrollTo({top:y,behavior:calm.matches||Math.abs(y-scrollY)>H*2.6?'auto':'smooth'})}));
+function mark(n){links.forEach(a=>{const on=+a.hash.slice(2)===n;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
+window.__film={segs,stills,get s(){return cur},ready:()=>segs.every(s=>s.st===2)&&stills.filter(Boolean).length===SET.stills.length};
+</script>
+</body>
+</html>

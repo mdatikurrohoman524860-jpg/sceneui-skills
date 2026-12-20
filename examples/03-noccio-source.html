@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noccio | Peanut butter pasta</title>
+<meta name="description" content="Bronze-cut Italian pasta in slow-roasted peanut butter sauce. One box, nine minutes, dinner.">
+<meta name="theme-color" content="#9B1013">
+<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net">
+<!-- Reference edition loads Google Fonts and resized box stills for readability; run scripts/prep_assets.py inline-font & poster-webp --data-uri to embed base64 for offline single-file builds. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Serif+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#9B1013; --butter:#FDE9AE; --deep:#5E070B; --peanut:#C67A2B;
+  --display:"Anton",Impact,"Arial Narrow",sans-serif; --body:"Noto Serif Display",Georgia,serif;
+  --pad:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--red);color:var(--butter);font:italic 500 20px/1.35 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,b,.wordmark,.time,.btn,.plain,.nav li,.foot nav,.tags,.qty,.total{font-family:var(--display);font-style:normal;font-weight:400;text-transform:uppercase}
+h1,h2,.wordmark,.time{letter-spacing:-.005em;line-height:1.04}
+.btn,.plain,.nav li,.foot nav,.tags,.qty{letter-spacing:.025em;font-size:17px}
+a{color:inherit}
+button{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--butter);color:var(--red);padding:12px 18px}
+.skip:focus{left:8px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--butter);color:var(--red);text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:#fff6d8}
+.btn.red{background:var(--red);color:var(--butter)}
+.btn.red:hover{background:var(--deep)}
+
+/* ---------- the pour: plain stacked panels first ---------- */
+.nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(20px,3.4vw,52px);padding:20px var(--pad)}
+.nav nav{flex:1}
+.wordmark{font-size:clamp(34px,3.4vw,52px);text-decoration:none;line-height:1}
+.nav ul{display:flex;gap:clamp(18px,2.2vw,34px);list-style:none;padding:0;align-items:center}
+.nav li:last-child{margin-left:auto}
+.nav li a,.nav li button{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;text-decoration:none}
+.nav li a:hover,.nav li button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.stage{position:relative}
+canvas,.tags{display:none}
+.beat{position:relative;min-height:100vh;display:flex;align-items:center;padding:100px var(--pad);overflow:hidden}
+.beat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.beat>div{position:relative}
+.beat h1{font-size:min(11.4vw,22vh)}
+.beat h2{font-size:min(8.6vw,16.5vh)}
+.beat p{margin-top:22px;max-width:15em;font-size:clamp(18px,1.6vw,26px);line-height:1.28}
+.b2 p{max-width:12.5em}
+.beat .btn{margin-top:26px}
+.b2{color:var(--red)}
+
+/* ---------- driven by scroll ---------- */
+.scrub .track{height:520vh}
+.scrub .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scrub canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.scrub .beat{position:absolute;left:0;top:0;min-height:0;padding:0 var(--pad);overflow:visible;will-change:transform}
+.scrub .beat>img{display:none}
+.scrub .beat>div{transform:translateY(-50%)}
+.scrub .nav{color:var(--butter)}
+.scrub .nav.on-butter{color:var(--red)}
+.scrub .tags{display:block;position:absolute;left:0;top:0;color:var(--red);list-style:none;padding:0;will-change:transform}
+.tags li{position:absolute;display:flex;align-items:center;gap:10px;font-size:clamp(15px,1.2vw,20px);line-height:1.2;transform:translateY(-50%)}
+.tags i{height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tags span{white-space:nowrap;opacity:0;transition:opacity .3s .2s}
+.tags.show i{transform:none}
+.tags.show span{opacity:1}
+
+/* ---------- tall screens: one continuous colour, pour fades in under the headline ---------- */
+@media (max-aspect-ratio:3/2){
+  .scrub .track{height:460vh}
+  .scrub .tags{display:none}
+  .scrub .nav{padding-block:10px}
+  .wide{display:none}
+  .scrub .beat{top:66px;bottom:58%;right:0;display:flex;align-items:center;transform:none!important}
+  .scrub .beat>div{transform:none}
+  .scrub .beat h1{font-size:min(21vw,10.4svh)}
+  .scrub .beat h2{font-size:min(18vw,7.8svh)}
+  .scrub .beat p{margin-top:1.5svh;font-size:clamp(17px,2.3svh,28px);line-height:1.25;max-width:19em}
+  .scrub .beat .btn{margin-top:1.7svh;min-height:46px}
+}
+@media (max-height:520px) and (min-aspect-ratio:3/2){
+  .nav{padding-block:6px}
+  .beat h1{font-size:min(9vw,19vh)}
+  .beat h2{font-size:min(8vw,15.5vh)}
+  .beat p{margin-top:10px;font-size:17px}
+  .beat .btn{margin-top:14px;min-height:44px}
+  .scrub .beat{padding-top:44px}
+  .scrub .tags{display:none}
+}
+
+/* ---------- shop ---------- */
+.shop{overflow-x:clip;background:var(--butter);color:var(--red);padding:clamp(72px,10vw,150px) var(--pad) clamp(72px,8vw,120px)}
+.shop h2,.cook h2,.end h2{font-size:clamp(50px,9vw,150px)}
+
+.boxes{list-style:none;padding:0;margin-top:-2.4vw;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,5vw,88px)}
+.boxes li{display:flex;flex-direction:column}
+/* Clips share the page's yellow. "darken" keeps the page colour wherever the clip is background,
+   so the pasta can jump past its own column without showing an edge. */
+.box{--left:.183;pointer-events:none}
+.box.rigatoni{--left:.134}
+.box.fusilli{--left:.119}
+.box video{display:block;width:126%;max-width:none;height:auto;aspect-ratio:640/1000;margin-left:calc(var(--left)*-126%);mix-blend-mode:darken}
+.boxes h3{margin-top:14px;padding-top:18px;border-top:2px solid;font-size:24px;line-height:1.2;display:flex;justify-content:space-between}
+.boxes p{margin:8px 0 22px;max-width:20em}
+.boxes .btn{margin-top:auto;align-self:flex-start}
+
+/* ---------- cook ---------- */
+.cook{padding:clamp(72px,10vw,150px) var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px)}
+.cook h2{position:sticky;top:48px;align-self:start;font-size:clamp(52px,7.4vw,124px)}
+.cook ol{list-style:none;padding:0}
+.cook li{display:grid;grid-template-columns:3.1em 1fr;gap:20px;align-items:baseline;padding:30px 0 34px;border-top:2px solid}
+.cook li:last-child{border-bottom:2px solid}
+.time{font-size:clamp(42px,5vw,80px)}
+.cook li{font-size:18px}
+.cook .time+p{max-width:24em;font-size:21px}
+.cook b{display:block;font-size:24px;line-height:1.25;margin-bottom:4px}
+.cook li{grid-template-columns:clamp(110px,14vw,220px) 1fr}
+
+/* ---------- end ---------- */
+.end{background:var(--butter);color:var(--red);padding:clamp(72px,10vw,150px) var(--pad) 32px}
+.end p{margin:26px 0 30px;max-width:32em}
+.foot{margin-top:clamp(72px,10vw,140px);padding-top:20px;border-top:2px solid;display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;justify-content:space-between}
+.foot nav{display:flex;gap:28px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- bag ---------- */
+dialog{margin:0 0 0 auto;width:min(440px,100vw);height:100vh;height:100dvh;max-height:none;max-width:none;border:0;background:var(--butter);color:var(--red);padding:28px;overflow:auto}
+dialog::backdrop{background:#3d0306b3}
+.bag-top{display:flex;justify-content:space-between;align-items:center}
+.bag-top h2{font-size:54px}
+.plain{background:none;border:0;min-height:44px;min-width:44px;text-decoration:underline;text-underline-offset:4px}
+#lines{list-style:none;padding:0;margin:26px 0}
+#lines li{display:flex;align-items:center;gap:14px;border-top:2px solid;padding:14px 0}
+#lines img{width:48px;height:68px;object-fit:contain}
+#lines b{flex:1}
+.qty{display:flex;align-items:center}
+.qty button{width:44px;height:44px;border:2px solid;border-radius:50%;background:none;font-size:22px;line-height:1}
+.qty button:hover{background:var(--red);color:var(--butter)}
+.qty output{min-width:34px;text-align:center}
+.total{display:flex;justify-content:space-between;border-top:2px solid;padding-top:16px;font-size:24px}
+.note{margin-top:14px}
+[hidden]{display:none!important}
+
+@media (max-width:820px){
+  .nav ul{gap:18px}
+  .boxes{grid-template-columns:1fr;gap:64px}
+  .boxes{gap:36px}
+  .boxes li{max-width:420px}
+  .cook{grid-template-columns:1fr}
+  .cook h2{position:static}
+  .cook li{grid-template-columns:96px 1fr;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the pasta</a>
+
+<header class="track" id="top">
+  <div class="stage">
+    <canvas role="img" aria-label="Peanut butter pours from a jar, runs through a spiral of spaghetti and lands in a bowl of pasta."></canvas>
+    <div class="nav">
+      <a class="wordmark" href="#top">Noccio</a>
+      <nav aria-label="Main"><ul>
+        <li><a href="#shop">Pasta</a></li>
+        <li><a href="#cook">Cook</a></li>
+        <li><button type="button" data-bag>Bag (<span data-count>0</span>)</button></li>
+      </ul></nav>
+    </div>
+
+    <section class="beat b1"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261219_091847_dab2d687-6e8e-4ed5-b92b-5e5ebd219567.png&amp;w=1600&amp;q=85" alt=""><div>
+      <h1>Follow<br>the drip.</h1>
+      <p>Peanut butter pasta. It starts with a jar and a little patience.</p>
+    </div></section>
+
+    <section class="beat b2"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261219_091850_ebd2b979-19da-4e77-9170-52d67ee7d696.png&amp;w=1600&amp;q=85" alt="" loading="lazy"><div>
+      <h2>It picks<br>things <br class="wide">up.</h2>
+      <p>Roasted peanuts, Calabrian chilli, garlic and sea salt.</p>
+    </div></section>
+    <ul class="tags" aria-hidden="true">
+      <li data-x=".785" data-y=".165" data-w=".105"><i></i><span>Roasted<br>peanuts</span></li>
+      <li data-x=".838" data-y=".385" data-w=".052"><i></i><span>Calabrian<br>chilli</span></li>
+      <li data-x=".822" data-y=".81" data-w=".068"><i></i><span>Sea salt</span></li>
+    </ul>
+
+    <section class="beat b3"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261219_091848_59932bdd-b3f6-478c-816e-0ace4d17340d.png&amp;w=1600&amp;q=85" alt="" loading="lazy"><div>
+      <h2>Then<br>it lands.</h2>
+      <p>On bronze-cut pasta, nine minutes after you got hungry.</p>
+      <a class="btn" href="#shop">Shop the pasta</a>
+    </div></section>
+  </div>
+</header>
+
+<main>
+  <section class="shop" id="shop">
+    <h2>Three shapes,<br>one sauce.</h2>
+    <ul class="boxes">
+      <li><div class="box spaghetti"><video src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b7964d5c-8321-4f4d-b439-3f36d1a3a441.mp4" poster="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261219_094431_393f1149-78e8-49ab-b711-9df801ba0f3d.png&w=640&q=85" width="640" height="1000" muted playsinline preload="none" aria-label="Red box of Noccio spaghetti. The lid opens, the pasta leaps out and drops back in."></video></div>
+        <h3>Spaghetti <span>$9</span></h3><p>The one to twirl. Takes a thin, even coat.</p>
+        <button class="btn red" data-add="spaghetti">Add to bag</button></li>
+      <li><div class="box rigatoni"><video src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/8473a97f-f435-44a4-b391-1ea3ca80027b.mp4" poster="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261219_094425_9e80cfc8-33b5-40a8-aad9-c713428ea7d4.png&w=640&q=85" width="640" height="1000" muted playsinline preload="none" aria-label="Red box of Noccio rigatoni. The lid opens, the pasta leaps out and drops back in."></video></div>
+        <h3>Rigatoni <span>$9</span></h3><p>Ridged outside, hollow inside. Carries the most sauce.</p>
+        <button class="btn red" data-add="rigatoni">Add to bag</button></li>
+      <li><div class="box fusilli"><video src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/80d3d778-181d-47ea-ae73-447321c03700.mp4" poster="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261219_094427_bf077ca7-221f-4dd8-9833-9e1deb4f7ac0.png&w=640&q=85" width="640" height="1000" muted playsinline preload="none" aria-label="Red box of Noccio fusilli. The lid opens, the pasta leaps out and drops back in."></video></div>
+        <h3>Fusilli <span>$9</span></h3><p>Catches crushed peanuts in every turn.</p>
+        <button class="btn red" data-add="fusilli">Add to bag</button></li>
+    </ul>
+  </section>
+
+  <section class="cook" id="cook">
+    <h2>Dinner in nine minutes.</h2>
+    <ol>
+      <li><span class="time">0:00</span><p><b>Pasta in</b>Big pot, salted water, already boiling.</p></li>
+      <li><span class="time">8:00</span><p><b>Save a ladle</b>Scoop out some pasta water before you drain. It loosens the sauce.</p></li>
+      <li><span class="time">8:30</span><p><b>Stir it through</b>Pasta, sauce and a splash of that water, off the heat, until it shines.</p></li>
+      <li><span class="time">9:00</span><p><b>Crush and eat</b>Peanuts on top. Forks out.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="end">
+  <h2>Contains peanuts. Obviously.</h2>
+  <p>Also contains wheat. If either one is a problem for you or someone at your table, this isn't your pasta.</p>
+  <a class="btn red" href="#shop">Pick a box</a>
+  <div class="foot"><span class="wordmark">Noccio</span><nav aria-label="Footer"><a href="#shop">Pasta</a><a href="#cook">Cook</a><a href="#top">Back to the jar</a></nav></div>
+</footer>
+
+<dialog id="bag" aria-labelledby="bag-title">
+  <div class="bag-top"><h2 id="bag-title">Your bag</h2><button class="plain" type="button" data-close>Close</button></div>
+  <p id="empty" class="note">Nothing in here yet. Spaghetti is a good place to start.</p>
+  <ul id="lines"></ul>
+  <div class="total" hidden><span>Total</span><span id="sum"></span></div>
+  <p class="note" id="soon" hidden>Checkout opens soon.</p>
+</dialog>
+<div aria-live="polite" id="live" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+<script>
+(() => {
+  /* ---- the pour ---- */
+  // Camera travel at each frame, in frame-heights, measured from the clip.
+  const S = [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.003,0.005,0.008,0.011,0.015,0.019,0.024,0.03,0.036,0.042,0.049,0.057,0.067,0.077,0.087,0.099,0.11,0.122,0.135,0.146,0.158,0.171,0.184,0.197,0.211,0.225,0.24,0.255,0.269,0.284,0.298,0.313,0.327,0.34,0.354,0.368,0.384,0.402,0.419,0.438,0.457,0.478,0.499,0.518,0.538,0.559,0.58,0.602,0.625,0.649,0.674,0.699,0.726,0.753,0.781,0.809,0.838,0.867,0.896,0.925,0.958,0.99,1.022,1.054,1.084,1.114,1.142,1.165,1.187,1.208,1.228,1.246,1.264,1.281,1.297,1.312,1.326,1.34,1.353,1.366,1.378,1.39,1.402,1.414,1.427,1.441,1.454,1.467,1.479,1.492,1.505,1.516,1.526,1.537,1.548,1.559,1.57,1.582,1.593,1.605,1.616,1.628,1.64,1.653,1.665,1.678,1.69,1.704,1.719,1.735,1.752,1.769,1.787,1.806,1.826,1.844,1.863,1.883,1.904,1.926,1.948,1.972,1.996,2.02,2.045,2.07,2.095,2.12,2.145,2.171,2.197,2.222,2.252,2.281,2.31,2.339,2.367,2.395,2.422,2.444,2.465,2.485,2.504,2.522,2.538,2.553,2.567,2.581,2.593,2.605,2.616,2.626,2.635,2.644,2.653,2.661,2.668,2.676,2.682,2.688,2.693,2.698,2.702,2.705,2.708,2.71,2.712,2.714,2.715,2.716,2.717,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718];
+  // Where each colour band's edge sits in each frame (0 = top, 1 = bottom), also measured.
+  const E1 = [1.341,1.341,1.341,1.341,1.341,1.341,1.341,1.34,1.339,1.338,1.335,1.333,1.329,1.326,1.321,1.317,1.311,1.305,1.299,1.291,1.284,1.274,1.264,1.253,1.242,1.231,1.218,1.206,1.194,1.182,1.17,1.157,1.144,1.13,1.115,1.101,1.086,1.071,1.056,1.042,1.028,1.014,1.0,0.987,0.973,0.959,0.946,0.931,0.898,0.879,0.862,0.843,0.824,0.803,0.783,0.762,0.74,0.717,0.694,0.669,0.643,0.616,0.589,0.561,0.532,0.502,0.474,0.446,0.416,0.386,0.358,0.33,0.272,0.244,0.221,0.197,0.173,0.15,0.131,0.111,0.093,0.073,0.058,0.042,0.028,0.012,-0.001,-0.015,-0.027,-0.04,-0.052,-0.064,-0.076,-0.089,-0.102,-0.115,-0.128,-0.141,-0.154,-0.166,-0.177,-0.188,-0.199,-0.21,-0.221,-0.232,-0.243,-0.255,-0.266,-0.278,-0.29,-0.302,-0.314,-0.327,-0.339,-0.352,-0.365,-0.381,-0.397,-0.413,-0.431,-0.449,-0.468,-0.488,-0.506,-0.525,-0.545,-0.566,-0.588,-0.61,-0.633,-0.657,-0.682,-0.706,-0.731,-0.756,-0.782,-0.807,-0.833,-0.858,-0.884,-0.913,-0.943,-0.972,-1.001,-1.029,-1.057,-1.084,-1.106,-1.127,-1.147,-1.166,-1.183,-1.2,-1.215,-1.229,-1.242,-1.255,-1.266,-1.277,-1.287,-1.297,-1.306,-1.314,-1.322,-1.33,-1.337,-1.344,-1.35,-1.355,-1.359,-1.363,-1.367,-1.369,-1.372,-1.374,-1.376,-1.377,-1.378,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379];
+  const E2 = [2.709,2.709,2.709,2.709,2.709,2.709,2.709,2.709,2.708,2.706,2.704,2.701,2.698,2.694,2.69,2.685,2.68,2.674,2.667,2.66,2.652,2.643,2.633,2.622,2.611,2.599,2.587,2.575,2.563,2.551,2.538,2.526,2.512,2.498,2.484,2.469,2.454,2.44,2.425,2.411,2.397,2.383,2.369,2.355,2.341,2.325,2.308,2.29,2.271,2.252,2.232,2.211,2.191,2.171,2.151,2.129,2.107,2.084,2.06,2.035,2.01,1.984,1.956,1.928,1.9,1.872,1.842,1.813,1.785,1.752,1.719,1.687,1.655,1.625,1.595,1.567,1.544,1.522,1.501,1.482,1.463,1.445,1.428,1.412,1.397,1.383,1.369,1.356,1.343,1.331,1.319,1.307,1.295,1.282,1.269,1.255,1.242,1.23,1.217,1.205,1.194,1.183,1.172,1.161,1.15,1.139,1.128,1.116,1.105,1.093,1.081,1.069,1.056,1.044,1.032,1.019,1.006,0.99,0.977,0.962,0.931,0.914,0.9,0.882,0.863,0.843,0.824,0.804,0.782,0.758,0.736,0.711,0.687,0.66,0.638,0.612,0.586,0.56,0.536,0.51,0.483,0.457,0.432,0.407,0.354,0.329,0.306,0.282,0.26,0.238,0.218,0.2,0.182,0.166,0.15,0.137,0.123,0.111,0.1,0.089,0.079,0.069,0.06,0.052,0.044,0.037,0.03,0.024,0.014,0.01,0.007,0.003,0.0,-0.002,-0.005,-0.007,-0.009,-0.01,-0.011,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012];
+  const RED = '155,16,19', BUTTER = '253,233,174';
+  const N = S.length, TAG_S = S[96];
+  const $ = (q, r = document) => r.querySelector(q);
+  const track = $('.track'), cv = $('canvas'), cx = cv.getContext('2d');
+  const nav = $('.nav'), beats = [...document.querySelectorAll('.beat')], tags = $('.tags');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), can = 'VideoDecoder' in window && 'OffscreenCanvas' in window;
+  // without WebCodecs the page stays as its plain stacked version
+  const still = { get matches() { return calm.matches || !can; }, addEventListener: (t, f) => calm.addEventListener(t, f) }, tall = matchMedia('(max-aspect-ratio: 3/2)');
+  const CENTRE = [.5, 1.95, S[N - 1] + .46];
+  const imgs = new Array(N), ready = new Array(N).fill(false);
+  let W, H, P, r, cur = 0, shown = -1, loaded = false, raf = 0, last = 0;
+
+  /* The frames come out of the clip itself: a worker demuxes it (mp4box), decodes every frame (WebCodecs)
+     and hands each one back as a JPEG. Seeking a <video> would be far too slow to scrub. */
+  const POUR = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_092544_4e2e4cd2-4881-422d-baca-4092fef88295.mp4';
+  const WORK = `onmessage=async e=>{const{url,W,H}=e.data;try{importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
+const buf=await(await fetch(url)).arrayBuffer();buf.fileStart=0;const f=MP4Box.createFile();let tr,desc;const sm=[];
+f.onReady=i=>{tr=i.videoTracks[0];const en=f.getTrackById(tr.id).mdia.minf.stbl.stsd.entries[0],bx=en.avcC||en.hvcC||en.av1C||en.vpcC;const s=new DataStream(undefined,0,DataStream.BIG_ENDIAN);bx.write(s);desc=new Uint8Array(s.buffer,8);f.setExtractionOptions(tr.id,null,{nbSamples:1e5});f.start()};
+f.onSamples=(a,b,s)=>sm.push(...s);f.appendBuffer(buf);f.flush();
+const cts=sm.map(s=>s.cts).sort((a,b)=>a-b),ix=new Map(cts.map((c,i)=>[Math.round(c*1e6/sm[0].timescale),i]));
+const cv=new OffscreenCanvas(W,H),x=cv.getContext('2d',{alpha:false});x.imageSmoothingQuality='high';let chain=Promise.resolve(),pend=0;
+const d=new VideoDecoder({output:fr=>{pend++;const i=ix.get(fr.timestamp);chain=chain.then(async()=>{x.drawImage(fr,0,0,W,H);fr.close();const blob=await cv.convertToBlob({type:'image/jpeg',quality:.9});postMessage({i,blob});pend--})},error:er=>postMessage({err:''+er})});
+d.configure({codec:tr.codec,codedWidth:tr.video.width,codedHeight:tr.video.height,description:desc});
+for(const s of sm){while(pend>6||d.decodeQueueSize>8)await new Promise(r=>setTimeout(r,4));d.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:Math.round(s.cts*1e6/s.timescale),duration:Math.round(s.duration*1e6/s.timescale),data:s.data}))}
+await d.flush();await chain;postMessage({done:1})}catch(er){postMessage({err:''+er})}}`;
+  function load() {
+    if (loaded) return; loaded = true;
+    const hold = $('.b1 > img');                       // the jar still stands in until the first frames arrive
+    const first = () => { if (!ready.some(Boolean)) { imgs[0] = hold; ready[0] = true; shown = -1; kick(); } };
+    hold.complete && hold.naturalWidth ? first() : hold.addEventListener('load', first, { once: true });
+    const small = innerWidth < 600, w = new Worker(URL.createObjectURL(new Blob([WORK], { type: 'text/javascript' })));
+    w.onmessage = e => {
+      const m = e.data;
+      if (m.blob) { const im = new Image(); im.onload = () => { imgs[m.i] = im; ready[m.i] = true; shown = -1; kick(); }; im.src = URL.createObjectURL(m.blob); }
+      if (m.done || m.err) { w.terminate(); if (m.err) console.error(m.err); }
+    };
+    w.postMessage({ url: POUR, W: small ? 960 : 1600, H: small ? 540 : 900 });
+  }
+  function size() {
+    if (still.matches) return;
+    W = cv.clientWidth; H = cv.clientHeight;
+    const d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d); cx.setTransform(d, 0, 0, d, 0, 0);
+    cx.imageSmoothingQuality = 'high';
+    // P: space above the video on tall screens, filled with the video's own colour.
+    P = tall.matches ? Math.round(H * .37) : 0;
+    const w = Math.max(W, (H - P) * 16 / 9), h = w * 9 / 16;
+    // Wide: keep the right edge, where the food is. Tall: centre on the stream.
+    const x = tall.matches ? Math.max(W - w, Math.min(0, W / 2 - w * .645)) : W - w;
+    r = { x, y: P + (H - P - h) / 2, w, h };
+    for (const li of tags.children) {
+      li.style.left = r.x + li.dataset.x * r.w + 'px'; li.style.top = li.dataset.y * r.h + 'px';
+      li.firstElementChild.style.width = li.dataset.w * r.w + 'px';
+    }
+    shown = -1; kick();
+  }
+  const PACE = [[0, 0], [.1, 14], [.36, 98], [.6, 117], [.74, 148], [.85, 182], [1, N - 1]];
+  const goal = () => {
+    const b = track.getBoundingClientRect(), len = b.height - innerHeight;
+    const p = Math.max(0, Math.min(1, -b.top / len));
+    if (!tall.matches) return p * (N - 1);
+    // Tall screens rest on each scene and move quickly through the colour changes.
+    for (let k = 1; k < PACE.length; k++) if (p <= PACE[k][0]) {
+      const [a, f] = PACE[k - 1], [c, g] = PACE[k];
+      return f + (g - f) * (p - a) / (c - a);
+    }
+    return N - 1;
+  };
+  function nearest(i) {
+    for (let d = 0; d < N; d++) { if (ready[i - d]) return i - d; if (ready[i + d]) return i + d; }
+    return -1;
+  }
+  function draw() {
+    const i = nearest(Math.round(cur));
+    if (i < 0) return;
+    if (tall.matches) return drawTall(i);
+    if (i !== shown) { cx.drawImage(imgs[i], r.x, r.y, r.w, r.h); shown = i; }
+    const a = Math.floor(cur), m = v => v[a] + (v[Math.min(a + 1, N - 1)] - v[a]) * (cur - a);
+    const s = m(S), at = world => r.y + (world - s) * r.h, e1 = r.y + m(E1) * r.h, e2 = r.y + m(E2) * r.h;
+    {
+      beats.forEach((b, k) => { b.inert = false; b.style.clipPath = ''; const y = at(CENTRE[k]), o = Math.max(0, Math.min(1, (y / H - .2) / .14)); b.style.transform = `translate3d(0,${y}px,0)`; b.style.opacity = o; b.style.visibility = o ? 'visible' : 'hidden'; });
+      nav.classList.toggle('on-butter', e1 < 46 && e2 > 46);
+      tags.style.transform = `translate3d(0,${r.y + (TAG_S - s) * r.h}px,0)`;
+      tags.classList.toggle('show', cur > 82 && cur < 130);
+    }
+  }
+  function drawTall(i) {
+    // Inside the video the edges are where the frame has them; above it they carry on to the top.
+    const past = (from) => P * (1 - Math.max(0, Math.min(1, (cur - from) / 11)));
+    const y1 = i <= 85 ? r.y + E1[i] * r.h : past(85), y2 = i <= 171 ? r.y + E2[i] * r.h : past(171);
+    cx.drawImage(imgs[i], r.x, r.y, r.w, r.h); shown = i;
+    const end = P + r.h * .24;
+    for (const [from, to, c] of [[0, y1, RED], [y1, y2, BUTTER], [y2, H, RED]]) {
+      const top = Math.max(0, from), bot = Math.min(end, to);
+      if (bot <= top) continue;
+      const g = cx.createLinearGradient(0, P, 0, end);
+      for (const [o, al] of [[0, 1], [.2, .9], [.45, .55], [.7, .2], [1, 0]]) g.addColorStop(o, `rgba(${c},${al})`);
+      cx.fillStyle = g; cx.fillRect(0, top, W, bot - top);
+    }
+    // Each headline belongs to its band, so the passing edge wipes one into the next.
+    const spans = [[-1e4, y1], [y1, y2], [y2, 1e4]];
+    beats.forEach((b, k) => {
+      const t = b.offsetTop, h = b.offsetHeight, [from, to] = spans[k];
+      const ct = Math.max(0, from - t), cb = Math.max(0, t + h - to), on = ct + cb < h;
+      b.style.opacity = ''; b.style.visibility = on ? 'visible' : 'hidden';
+      b.style.clipPath = on && (ct || cb) ? `inset(${ct}px 0 ${cb}px 0)` : '';
+      b.inert = ct + cb > h / 2;
+    });
+    nav.classList.toggle('on-butter', y1 < 34 && y2 > 34);
+  }
+  function tick(now) {
+    const dt = last ? Math.min(now - last, 400) : 16; last = now; raf = 0; if (still.matches || !r) return;
+    const g = goal(), d = g - cur;
+    cur = Math.abs(d) < .05 ? g : cur + d * (1 - Math.exp(-dt / 85));
+    draw(); if (cur !== g) kick(); else last = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+  function mode() {
+    document.documentElement.classList.toggle('scrub', !still.matches);
+    if (still.matches) { beats.forEach(b => { b.removeAttribute('style'); b.inert = false; }); return; }
+    load(); size(); cur = goal(); kick();
+  }
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', size);
+  still.addEventListener('change', mode); mode();
+
+  /* ---- the boxes ---- */
+  // Still until hovered (or tapped on touch screens), then one quick run per hover.
+  const SPEED = 1.8;
+  const ready2play = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.preload = 'auto'; ready2play.unobserve(e.target);
+  }), { rootMargin: '600px' });
+  document.querySelectorAll('.boxes li').forEach(li => {
+    const v = $('video', li);
+    const play = () => {
+      if (still.matches || !(v.paused || v.ended)) return;
+      v.currentTime = 0; v.playbackRate = SPEED; v.play().catch(() => {});
+    };
+    ready2play.observe(v);
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(); });
+    li.addEventListener('click', e => { if (!e.target.closest('button')) play(); });
+  });
+
+  /* ---- the bag ---- */
+  const PACKS = {"spaghetti": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261219_094431_393f1149-78e8-49ab-b711-9df801ba0f3d.png&w=200&q=85", "rigatoni": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261219_094425_9e80cfc8-33b5-40a8-aad9-c713428ea7d4.png&w=200&q=85", "fusilli": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261219_094427_bf077ca7-221f-4dd8-9833-9e1deb4f7ac0.png&w=200&q=85"};
+  const PRICE = 9, names = { spaghetti: 'Spaghetti', rigatoni: 'Rigatoni', fusilli: 'Fusilli' };
+  const bag = {}, dlg = $('#bag');
+  function render() {
+    const keys = Object.keys(names).filter(k => bag[k]), n = keys.reduce((t, k) => t + bag[k], 0);
+    $('[data-count]').textContent = n;
+    $('#lines').innerHTML = keys.map(k => `<li><img src="${PACKS[k]}" alt=""><b>${names[k]}</b><span class="qty"><button type="button" data-q="-1" data-k="${k}" aria-label="Remove one ${names[k]}">&minus;</button><output>${bag[k]}</output><button type="button" data-q="1" data-k="${k}" aria-label="Add one ${names[k]}">+</button></span></li>`).join('');
+    $('#sum').textContent = '$' + n * PRICE;
+    $('#empty').hidden = n > 0; $('.total').hidden = $('#soon').hidden = n === 0;
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (e.target === dlg) return dlg.close(); if (!t) return;
+    if (t.dataset.add) {
+      const k = t.dataset.add; bag[k] = (bag[k] || 0) + 1; render();
+      $('#live').textContent = `${names[k]} added to bag`;
+      t.textContent = 'Added to bag'; clearTimeout(t._t); t._t = setTimeout(() => t.textContent = 'Add to bag', 1400);
+    } else if (t.dataset.q) {
+      const { k, q } = t.dataset; bag[k] += +q; render();
+      ($(`[data-k="${k}"][data-q="${q}"]`) || $('[data-close]')).focus();
+    } else if ('bag' in t.dataset) { render(); dlg.showModal(); }
+    else if ('close' in t.dataset) dlg.close();
+  });
+})();
+</script>
+</body>
+</html>
